@@ -6,10 +6,10 @@ import block_puzzle
 # LOG: output to bin after search showing process used to find the returned action sequence
 def breadth_first_search(state):
     search = SearchTree(state)
+    print("Searching for solution using breadth-first search algorithm...")
 
     while search.frontier:
         node_to_expand = search.frontier.pop(0)
-        print(f"Expanding node: {node_to_expand}")
         old_state = node_to_expand.state
 
         puzzle = block_puzzle.BlockPuzzle(old_state)
@@ -72,10 +72,10 @@ def breadth_first_search(state):
 # LOG: output to bin after search showing process used to find the returned action sequence
 def depth_first_search(state, limit):
     search = SearchTree(state)
+    print("Searching for solution using depth-first search algorithm...")
 
     while search.frontier:
         node_to_expand = search.frontier.pop( len(search.frontier) - 1 )
-        print(f"Expanding node: {node_to_expand}")
         old_state = node_to_expand.state
 
         puzzle = block_puzzle.BlockPuzzle(old_state)
@@ -131,6 +131,8 @@ def depth_first_search(state, limit):
             search.visited_states.append(new_state)  
     
     return -1
+
+### -----DATA STRUCTURES----- ###
 
 class Node:
     def __init__(self, state="", parent=None, action=None):
